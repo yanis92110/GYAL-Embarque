@@ -1,0 +1,14 @@
+name: Day 1 checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Tests des donnees fournies
+        run: python3 -m unittest discover -s student-materials/tests -v
+      - name: Tests de nos modeles (compile le C, gradients, golden, quantification)
+        run: python3 -m unittest discover -s tests -v
+      # Les temps de cette machine ne representent pas une carte : aucun chronometrage ici.
