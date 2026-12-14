@@ -1,0 +1,58 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+  "os": "Linux-7.0.0-34-generic-x86_64-with-glibc2.43",
+  "compilateur": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "options": "-O2 -std=c11 -Wall -Wextra",
+  "gouverneur": "powersave",
+  "perimetre": "aller + argmax + checksum ; entrees deja preparees ; poids reconstruits en float32",
+  "charge_avant": [
+    0.314453125,
+    0.32470703125,
+    0.359375
+  ],
+  "temperatures_avant_milli_C": {
+    "thermal_zone0 (acpitz)": "41000",
+    "thermal_zone1 (acpitz)": "25000",
+    "thermal_zone10 (INT3400 Thermal)": "20000",
+    "thermal_zone11 (TCPU)": "41050",
+    "thermal_zone12 (SEN1)": "31050",
+    "thermal_zone13 (SEN2)": "33050",
+    "thermal_zone14 (TCPU_PCI)": "41000",
+    "thermal_zone15 (SEN6)": "30050",
+    "thermal_zone16 (iwlwifi_1)": "31000",
+    "thermal_zone17 (x86_pkg_temp)": "41000",
+    "thermal_zone2 (acpitz)": "31000",
+    "thermal_zone3 (acpitz)": "33000",
+    "thermal_zone4 (acpitz)": "25000",
+    "thermal_zone5 (acpitz)": "39000",
+    "thermal_zone6 (acpitz)": "30000",
+    "thermal_zone7 (acpitz)": "29000",
+    "thermal_zone8 (acpitz)": "30000",
+    "thermal_zone9 (acpitz)": "0"
+  },
+  "charge_apres": [
+    0.5859375,
+    0.390625,
+    0.380859375
+  ],
+  "temperatures_apres_milli_C": {
+    "thermal_zone0 (acpitz)": "45000",
+    "thermal_zone1 (acpitz)": "25000",
+    "thermal_zone10 (INT3400 Thermal)": "20000",
+    "thermal_zone11 (TCPU)": "47050",
+    "thermal_zone12 (SEN1)": "31050",
+    "thermal_zone13 (SEN2)": "34050",
+    "thermal_zone14 (TCPU_PCI)": "47000",
+    "thermal_zone15 (SEN6)": "30050",
+    "thermal_zone16 (iwlwifi_1)": "30000",
+    "thermal_zone17 (x86_pkg_temp)": "47000",
+    "thermal_zone2 (acpitz)": "31000",
+    "thermal_zone3 (acpitz)": "34000",
+    "thermal_zone4 (acpitz)": "25000",
+    "thermal_zone5 (acpitz)": "39000",
+    "thermal_zone6 (acpitz)": "30000",
+    "thermal_zone7 (acpitz)": "29000",
+    "thermal_zone8 (acpitz)": "30000",
+    "thermal_zone9 (acpitz)": "0"
+  }
+}
