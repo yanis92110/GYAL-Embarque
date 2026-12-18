@@ -12,18 +12,18 @@ Outils : Claude Code (Claude Opus 5.5) et Gemini
 - **Louaye :** étape 3 avec Yanis.
 - **Gabriel :** calculs sur papier, motifs `zero.txt` et `un.txt`, version C de l'étape 1 (branche `test_Gabriel`).
 
-Nous avons aussi travaillé d'autres exemples ensemble et cherché des solutions en groupe.
-
 L'étape 3 a été faite à deux sur le PC d'Ayman : les commits sont donc à son nom.
 
 ## Aide de l'IA
 
+Ayman a travaillé pas à pas avec l'IA : explications, petits exemples, questions auxquelles il répondait, puis correction de ses réponses.
+
 | Partie | Ce que le groupe a fait | Aide de l'IA | Vérification |
 | :--- | :--- | :--- | :--- |
 | Étapes 1 et 2 | code de base écrit en commun | amélioration du code | CSV identiques après relance |
-| Étape 3 | menée par Yanis et Louaye | écriture du code et des tests | gradients numériques |
-| Étape 4 | réponses aux questions de compréhension | écriture du code et des tests | gradients numériques, `golden.json` |
-| Quantification | hypothèse posée avant les mesures | écriture du code et des tests | bruit identique à `tools.py` |
+| Étape 3 | menée par Yanis et Louaye | code et tests écrits avec l'IA | gradients numériques |
+| Étape 4 | réponses aux questions de compréhension | code et tests écrits avec l'IA | gradients numériques, `golden.json` |
+| Quantification | hypothèse posée avant les mesures | code et tests écrits avec l'IA | bruit identique à `tools.py` |
 | Débogage | paramètres fautifs trouvés par Ayman | test et correction | `gradient_check.py` |
 | Fiches, README, CI | calculs sur papier, réponses aux fiches | explications, rédaction et mise en forme | résultats repris des CSV |
 
