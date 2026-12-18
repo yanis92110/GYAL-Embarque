@@ -8,22 +8,22 @@ Outils : Claude Code (Claude Opus 5.5) et Gemini
 
 - **Tous :** étapes 1 et 2.
 - **Ayman :** étape 4, quantification (dont l'hypothèse), débogage, réponses aux fiches.
-- **Yanis :** création du dépôt, version C de l'étape 1 avec test au bruit (branche `yanis`), étape 3 avec Louaye.
-- **Louaye :** étape 3 avec Yanis.
+- **Yanis :** création du dépôt, version C de l'étape 1 avec test au bruit (branche `yanis`), étape 3 avec Louaye (réponses et analyse).
+- **Louaye :** étape 3 avec Yanis (réponses et analyse).
 - **Gabriel :** calculs sur papier, motifs `zero.txt` et `un.txt`, version C de l'étape 1 (branche `test_Gabriel`).
 
 L'étape 3 a été faite à deux sur le PC d'Ayman : les commits sont donc à son nom.
 
 ## Aide de l'IA
 
-Ayman a travaillé pas à pas avec l'IA : explications, petits exemples, questions auxquelles il répondait, puis correction de ses réponses.
+La compréhension a été travaillée tout au long du TD, pas à pas : explications, petits exemples, questions auxquelles nous répondions avec nos mots, puis correction de nos réponses avec l'IA. Les points mal compris ont été repris jusqu'à être clairs, par exemple la validation et la rétropropagation.
 
 | Partie | Ce que le groupe a fait | Aide de l'IA | Vérification |
 | :--- | :--- | :--- | :--- |
 | Étapes 1 et 2 | code de base écrit en commun | amélioration du code | CSV identiques après relance |
-| Étape 3 | menée par Yanis et Louaye | code et tests écrits avec l'IA | gradients numériques |
-| Étape 4 | réponses aux questions de compréhension | code et tests écrits avec l'IA | gradients numériques, `golden.json` |
-| Quantification | hypothèse posée avant les mesures | code et tests écrits avec l'IA | bruit identique à `tools.py` |
+| Étape 3 | Yanis et Louaye : réponses aux questions et analyse des résultats (matrice de confusion, image inversée, hasard à 1/10) | code et tests écrits avec l'IA | gradients numériques |
+| Étape 4 | sens des corrections dans le petit réseau, rôle de la validation, surapprentissage, choix du pas | code et tests écrits avec l'IA | gradients numériques, `golden.json` |
+| Quantification | hypothèse posée avant les mesures (4 bits), comparaison global / par couche, choix final argumenté, répartition Flash / RAM | code et tests écrits avec l'IA | bruit identique à `tools.py` |
 | Débogage | paramètres fautifs trouvés par Ayman | test et correction | `gradient_check.py` |
 | Fiches, README, CI | calculs sur papier, réponses aux fiches | explications, rédaction et mise en forme | résultats repris des CSV |
 
