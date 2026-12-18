@@ -122,3 +122,54 @@ Pour assurer la **reproductibilité scientifique** (*ceteris paribus* : toutes c
    *« Le chiffre 0 conserve une excellente résistance au bruit sur les deux méthodes (erreur inférieure à 12 % jusqu'à 30 % de bruit), mais ses scores sont plus équilibrés avec Widrow-Hoff. »*
 4. **Limites observées :**  
    *« Au-delà de 60 % de bruit, les deux règles s'effondrent de manière similaire, Widrow-Hoff réduisant une erreur quadratique sans pour autant garantir une symétrie parfaite ni une immunité totale aux très fortes corruptions. »*
+
+---
+
+## Étape 3 · Dix classes
+
+### Question 1
+> *Combien faut-il de poids et de biais ? Que fait argmax si deux scores sont égaux ?*
+
+**Réponse :**  
+Il y a 10 neurones reliés chacun aux 48 pixels, donc $10 \times 48 = \mathbf{480}$ **poids**, plus un biais par neurone, donc **10 biais** (490 paramètres).  
+En cas d'égalité, argmax garde **le plus petit indice** : la comparaison `>` est stricte, donc un score égal ne remplace pas le premier trouvé. Avec `>=`, ce serait le dernier.
+
+---
+
+### Question 2
+> *Que représentent une ligne et une colonne de la matrice de confusion ? Combien d'essais dans chaque ligne ?*
+
+**Réponse :**  
+Une **ligne** est le chiffre réel (celui qu'on montre), une **colonne** est le chiffre prédit. Chaque ligne contient **50 essais**.  
+Exemple : le 6 sur la ligne du 5, colonne 8, signifie que 6 copies du chiffre 5 ont été prises pour un 8. Les bonnes réponses sont sur la diagonale.
+
+---
+
+### Question 3
+> *Le modèle connaît les dix motifs : doit-il reconnaître leurs variantes à 10 % ? Et à 100 % ?*
+
+**Réponse :**  
+**À 10 %, ce n'est pas garanti.** Les pixels inversés modifient les scores : un autre neurone, sensible à ces pixels, peut passer devant le bon. Résultat observé : 81 % (405/500).  
+**À 100 %, non.** L'image est le négatif du chiffre : la forme reste reconnaissable à l'œil, mais le modèle additionne les poids des pixels allumés, qui sont alors exactement ceux qui étaient éteints. Résultat observé : 0 %.
+
+---
+
+### Question 4
+> *Un classifieur constant sur dix classes équilibrées reconnaît quelle proportion sans apprentissage ?*
+
+**Réponse :**  
+**1/10, soit 10 %** : il a toujours bon sur une classe et toujours faux sur les neuf autres.
+
+---
+
+### Résultats observés
+
+| Bruit | 0 % | 10 % | 20 % | 30 % | 50 % | 100 % |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Reconnaissance** | 100 % | 81,0 % | 48,6 % | 29,6 % | 10,0 % | 0 % |
+
+#### Les quatre phrases de conclusion :
+1. **Confusions :** la plus fréquente est le 5 pris pour un 6 (7 fois sur 50), et le 8 attire le plus d'erreurs (32 sur 95).
+2. **Limite :** le 10/10 sur les motifs propres ne prouve pas que le réseau reconnaît toutes les écritures, car il n'a appris qu'un seul dessin par chiffre.
+3. **Apprentissage :** le réseau atteint 10/10 dès l'époque 13, mais la perte continue de baisser car les scores se rapprochent de leurs cibles ; après 1 000 époques elle vaut 1,22×10⁻⁴, donc le seuil de 10⁻⁴ n'est pas atteint.
+4. **Bruit :** la reconnaissance passe de 81 % à 10 % de bruit à 10 % à 50 % de bruit, soit le niveau du hasard sur dix classes.
