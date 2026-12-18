@@ -6,7 +6,8 @@ Outils : Claude Code (Claude Opus 5.5) et Gemini
 
 ## Travail du groupe
 
-- **Ayman :** étapes 1 et 2, étape 4, quantification (dont l'hypothèse), débogage, réponses aux fiches.
+- **Tous :** étapes 1 et 2.
+- **Ayman :** étape 4, quantification (dont l'hypothèse), débogage, réponses aux fiches.
 - **Yanis :** création du dépôt, version C de l'étape 1 avec test au bruit (branche `yanis`), étape 3 avec Louaye.
 - **Louaye :** étape 3 avec Yanis.
 - **Gabriel :** calculs sur papier, motifs `zero.txt` et `un.txt`, version C de l'étape 1 (branche `test_Gabriel`).
@@ -17,7 +18,7 @@ L'étape 3 a été faite à deux sur le PC d'Ayman : les commits sont donc à so
 
 | Partie | Aide | Vérification |
 | :--- | :--- | :--- |
-| Étapes 1 et 2 | amélioration du code d'Ayman | CSV identiques après relance |
+| Étapes 1 et 2 | amélioration du code commun | CSV identiques après relance |
 | Étapes 3 et 4, quantification, débogage | écriture du code et des tests | gradients numériques, `golden.json`, `gradient_check.py` |
 | Fiches, README, CI | explications, rédaction et mise en forme | résultats repris des CSV |
 
