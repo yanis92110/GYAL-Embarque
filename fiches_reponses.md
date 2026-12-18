@@ -238,3 +238,43 @@ On n'a pas de cible pour les neurones cachés, mais on peut savoir dans quelle d
 - Avec η = 0,3, la perte de validation baisse jusqu'à l'époque 5 : pas de signe net de surapprentissage.
 - L'apprentissage est environ 3 points au-dessus de la validation, car le réseau s'est ajusté sur ces images.
 - Fichiers : `experiments/mnist_*.csv`, `experiments/test_mnist.csv`, `figures/etape4_pertes.png`, trace 2→2→2 dans `experiments/trace_mini_reseau.txt`.
+
+---
+
+## Bloc final · Mémoire et quantification
+
+### Budget mémoire (tout est **calculé**, rien n'est mesuré sur carte)
+
+| Élément | Calcul | Taille |
+| :--- | :--- | ---: |
+| Matrices en float32 | 79 400 × 4 | 317 600 octets |
+| Biais en float32 | 110 × 4 | 440 octets |
+| **Modèle complet en float32** | 79 510 × 4 | **318 040 octets (310,6 Kio)** |
+| Modèle complet si tout était en int8 | 79 510 × 1 | 79 510 octets (77,6 Kio) |
+| Matrices en 8 / 4 / 2 bits | 79 400 × bits / 8 | 79 400 / 39 700 / 19 850 octets |
+| Échelles en float32 | globale : 1 ; par couche : 2 | 4 ou 8 octets |
+| Tampons d'une inférence | (784 + 100 + 10) × 4 | 3 576 octets (3,5 Kio) |
+
+Raspberry Pi Pico (documentation) : 264 Kio de SRAM, 2 Mio de Flash. En float32, le modèle tient dans la Flash mais pas en RAM. Il n'est pas impossible pour autant : les poids ne changent pas pendant l'inférence et peuvent être lus depuis la Flash ; seuls les tampons doivent être en RAM. Le code, la pile et le runtime s'ajoutent et ne sont pas comptés.
+
+### Résultats de la quantification
+Hypothèse commitée avant les mesures : `0ab77fb`. Données : `experiments/quantification.csv`, figure : `figures/quantification.png`.
+
+Écart en points par rapport au FP32 de la même graine et de la même condition (graines 42 / 43 / 44, **gras** = au moins 1 point perdu) :
+
+| Bits | Échelle | Images propres | Images bruitées |
+| :---: | :--- | :---: | :---: |
+| 8 | globale | +0,01 / −0,04 / −0,04 | 0,00 / +0,01 / +0,02 |
+| 8 | par couche | 0,00 / −0,03 / +0,01 | −0,02 / +0,03 / +0,03 |
+| 4 | globale | −0,58 / −0,60 / **−1,20** | +1,94 / +0,41 / +2,30 |
+| 4 | par couche | −0,01 / −0,07 / +0,22 | +0,27 / +0,91 / +1,28 |
+| 2 | globale | **−83,73 / −83,81 / −83,72** | **−74,36 / −77,13 / −76,21** |
+| 2 | par couche | **−75,69 / −83,81 / −73,96** | **−69,94 / −77,13 / −69,05** |
+
+#### Conclusion :
+1. **Premier niveau dégradé :** nous avions prévu 4 bits. Ce n'est vrai que dans un cas (graine 44, échelle globale, images propres). Dans tous les autres cas, le seuil est franchi à 2 bits.
+2. **Échelle :** par couche abîme moins à 4 bits sur images propres, pour les trois graines. Sur images bruitées à 4 bits, l'échelle globale fait mieux pour les graines 42 et 44 : notre hypothèse n'est donc pas vérifiée partout.
+3. **Cas non monotone :** à 4 bits, la reconnaissance des images bruitées augmente. Nous n'avons pas vérifié pourquoi.
+4. **Échec à 2 bits :** avec l'échelle globale, la première couche est effacée (0, 2 et 0 poids non nuls sur 78 400). Le réseau ne voit plus l'image et répond toujours 5 : 892 images sur 10 000, soit 8,92 %.
+5. **Choix pour une Pico :** 4 bits par couche. La reconnaissance est quasi identique au FP32 et la place gagnée permettrait un modèle plus grand. Le léger mieux observé est trop petit pour être retenu.
+6. **Limites :** un seul type de réseau, MNIST, un seul type de bruit, et un calcul qui reste flottant (les poids sont reconstruits avant l'inférence). Prochain test indépendant : vérifier l'effet du 4 bits sur le bruit avec de nouvelles graines et une autre graine de bruit.
