@@ -1,17 +1,25 @@
 # Déclaration d'usage d'IA
 
-Membre : Ayman (chaque autre membre complète pour sa partie)
-Outils : Claude Code, modèle Claude Opus 5.5 (Anthropic), à partir de l'étape 3 ; Gemini (Google) pour les étapes 1 et 2
+Groupe GYAL : Gabriel, Yanis, Ayman, Louaye
 
-| Partie / fichier | Aide demandée | Vérification |
+Outils : Claude Code (Claude Opus 5.5) et Gemini
+
+## Travail du groupe
+
+- **Ayman :** étapes 1 et 2, étape 4, quantification (dont l'hypothèse), débogage, réponses aux fiches.
+- **Yanis :** création du dépôt, version C de l'étape 1 avec test au bruit (branche `yanis`), étape 3 avec Louaye.
+- **Louaye :** étape 3 avec Yanis.
+- **Gabriel :** calculs sur papier, motifs `zero.txt` et `un.txt`, version C de l'étape 1 (branche `test_Gabriel`).
+
+L'étape 3 a été faite à deux sur le PC d'Ayman : les commits sont donc à son nom.
+
+## Aide de l'IA
+
+| Partie | Aide | Vérification |
 | :--- | :--- | :--- |
-| Étapes 1 et 2 : `src/etape1.c`, `src/etape2.c` | base de code écrite par Ayman, puis peaufinée par IA (Gemini, version inconnue) | relance : CSV identiques à ceux du dépôt |
-| Étape 3 : `src/etape3.c`, tests, figure | code et tests écrits par l'IA | 490 gradients comparés aux différences finies |
-| Étape 4 : `src/reseau.c`, `entrainer.c`, etc. | code et tests écrits par l'IA | valeurs du réseau 2→2→2, gradients, 9 cas de `golden.json` |
-| Quantification et chronométrage | code et tests écrits par l'IA ; hypothèse formulée par Ayman | bruit identique à `tools.py`, hypothèse commitée avant |
-| `debug_update.py` | test et correction écrits par l'IA ; paramètres fautifs trouvés par Ayman | banc `gradient_check.py` |
-| `fiches_reponses.md`, étape 3 et suite | explications et questions posées par l'IA ; réponses d'Ayman corrigées et rédigées par l'IA | résultats repris des CSV |
-| CI, manifeste, README, mise en forme du bilan | écrits par l'IA | relance complète sur une copie neuve |
+| Étapes 1 et 2 | amélioration du code d'Ayman | CSV identiques après relance |
+| Étapes 3 et 4, quantification, débogage | écriture du code et des tests | gradients numériques, `golden.json`, `gradient_check.py` |
+| Fiches, README, CI | explications, rédaction et mise en forme | résultats repris des CSV |
 
 ## Un exemple réellement corrigé
 
