@@ -173,3 +173,68 @@ Exemple : le 6 sur la ligne du 5, colonne 8, signifie que 6 copies du chiffre 5 
 2. **Limite :** le 10/10 sur les motifs propres ne prouve pas que le réseau reconnaît toutes les écritures, car il n'a appris qu'un seul dessin par chiffre.
 3. **Apprentissage :** le réseau atteint 10/10 dès l'époque 13, mais la perte continue de baisser car les scores se rapprochent de leurs cibles ; après 1 000 époques elle vaut 1,22×10⁻⁴, donc le seuil de 10⁻⁴ n'est pas atteint.
 4. **Bruit :** la reconnaissance passe de 81 % à 10 % de bruit à 10 % à 50 % de bruit, soit le niveau du hasard sur dix classes.
+
+---
+
+## Étape 4 · MNIST
+
+### Question 1
+> *Après le premier poids corrigé, peut-on utiliser ce poids nouveau pour calculer les autres gradients ? Pourquoi ?*
+
+**Réponse :**  
+**Non.** L'erreur qu'on fait remonter a été mesurée avec les anciens poids. Utiliser un poids déjà corrigé mélangerait deux réseaux différents et donnerait un gradient légèrement faux. On calcule donc toutes les corrections avec les anciens poids, puis on les applique toutes.
+
+---
+
+### Question 2
+> *Pourquoi apprendre sur 0–4 999, choisir sur 5 000–5 999 et réserver t10k ?*
+
+**Réponse :**  
+- **Apprentissage (0–4 999) :** sert à corriger les poids. La note y est biaisée, car le modèle s'est ajusté sur ces images.
+- **Validation (5 000–5 999) :** sert à choisir les réglages, sans corriger les poids. La meilleure note parmi plusieurs essais est un peu optimiste, car on garde aussi la part de chance.
+- **Test (t10k) :** utilisé une seule fois, quand tout est décidé, pour avoir une note honnête sur des images jamais vues.
+
+---
+
+### Question 3
+> *La somme des dix sorties sigmoïdes doit-elle être égale à 1 ? Comment choisir la classe ?*
+
+**Réponse :**  
+**Non.** Chaque sigmoïde est calculée indépendamment des autres, donc rien n'impose leur somme : ce sont des scores, pas des probabilités. On choisit la classe qui a **la plus grande sortie** (argmax).
+
+---
+
+### Question 4
+> *Si des poids de secours fonctionnent, qu'est-ce que cela prouve — et ne prouve pas — de votre propre programme ?*
+
+**Réponse :**  
+**Cela prouve** que la lecture des images et des poids et le calcul des sorties (propagation avant) fonctionnent.  
+**Cela ne prouve pas** que l'apprentissage est correct : l'erreur, la rétropropagation et la mise à jour des poids n'ont pas été utilisées.
+
+---
+
+### Résultats observés
+
+Réseau 784→100→10, images 0–4 999 pour l'apprentissage, 5 000–5 999 pour la validation, 5 époques. Poids gardés : ceux de plus faible perte de validation (époque 5 à chaque fois). Nos propres poids, pas ceux de secours.
+
+| η | Graine | Apprentissage | Validation | Test (10 000 images) |
+| :---: | :---: | :---: | :---: | :---: |
+| 0,01 | 42 | 79,06 % | 79,60 % | non évalué (premier essai) |
+| 0,3 | 42 | 96,86 % | 93,60 % | **92,65 %** |
+| 0,3 | 43 | 97,04 % | 93,70 % | **92,73 %** |
+| 0,3 | 44 | 96,58 % | 93,60 % | **92,64 %** |
+
+Dix premières images de test (graine 42) :
+
+| Réel | 7 | 2 | 1 | 0 | 4 | 1 | 4 | 9 | 5 | 9 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Prédit** | 7 | 2 | 1 | 0 | 4 | 1 | 4 | 9 | **6** | 9 |
+
+#### Comment l'erreur de sortie corrige-t-elle aussi la couche cachée ?
+On n'a pas de cible pour les neurones cachés, mais on peut savoir dans quelle direction ils auraient dû aller. Chaque sortie envoie une demande (monter ou descendre) à travers le poids qui la relie au neurone caché, et on additionne ces demandes : c'est $\sum_i W^{(2)}_{ih}\,\delta_i$. On corrige ensuite, en fonction de cette direction, les poids situés **avant** le neurone caché.
+
+#### Observations :
+- Avec η = 0,01, le réseau apprend mais trop lentement pour 5 époques.
+- Avec η = 0,3, la perte de validation baisse jusqu'à l'époque 5 : pas de signe net de surapprentissage.
+- L'apprentissage est environ 3 points au-dessus de la validation, car le réseau s'est ajusté sur ces images.
+- Fichiers : `experiments/mnist_*.csv`, `experiments/test_mnist.csv`, `figures/etape4_pertes.png`, trace 2→2→2 dans `experiments/trace_mini_reseau.txt`.
