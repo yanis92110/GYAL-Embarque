@@ -1,9 +1,11 @@
 """Compile le code C et le teste. Lancer : python3 -m unittest discover -s tests -v"""
 from pathlib import Path
-import json, subprocess, tempfile, unittest
+import json, random, struct, subprocess, sys, tempfile, unittest
 
 RACINE = Path(__file__).resolve().parents[1]
 PROF = RACINE / "student-materials"
+sys.path.insert(0, str(PROF))
+from tools import mnist_noisy_pixels
 
 def compiler(sortie, sources, *options):
     subprocess.run(["gcc", "-O2", "-std=c11", "-Wall", "-Wextra", "-Werror", *options, "-Isrc",
@@ -25,6 +27,18 @@ class TestsModele(unittest.TestCase):
 
     def test_reseau_et_gradients(self):
         self.lancer_tests_c(["tests/test_reseau.c", "src/reseau.c"], "-DREEL=double")
+
+    def test_quantification(self):
+        self.lancer_tests_c(["tests/test_quantification.c", "src/quantification.c", "src/reseau.c"])
+
+    def test_bruit_identique_a_tools(self):
+        """Le bruit en C est celui de tools.py (images aléatoires : pas besoin de MNIST)."""
+        compiler(self.tmp / "q", ["tests/test_quantification.c", "src/quantification.c", "src/reseau.c"])
+        pixels = random.Random(1).randbytes(10000 * 784)
+        (self.tmp / "brut").write_bytes(pixels)
+        (self.tmp / "idx").write_bytes(struct.pack(">4I", 2051, 10000, 28, 28) + pixels)
+        obtenu = subprocess.run([self.tmp / "q", self.tmp / "brut"], capture_output=True, check=True).stdout
+        self.assertEqual(obtenu, mnist_noisy_pixels(self.tmp / "idx", 2026))
 
     def test_golden_et_rechargement(self):
         """Sorties conformes à celles du prof, et poids identiques après sauvegarde."""
