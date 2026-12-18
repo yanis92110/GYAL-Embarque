@@ -278,3 +278,29 @@ Hypothèse commitée avant les mesures : `0ab77fb`. Données : `experiments/quan
 4. **Échec à 2 bits :** avec l'échelle globale, la première couche est effacée (0, 2 et 0 poids non nuls sur 78 400). Le réseau ne voit plus l'image et répond toujours 5 : 892 images sur 10 000, soit 8,92 %.
 5. **Choix pour une Pico :** 4 bits par couche. La reconnaissance est quasi identique au FP32 et la place gagnée permettrait un modèle plus grand. Le léger mieux observé est trop petit pour être retenu.
 6. **Limites :** un seul type de réseau, MNIST, un seul type de bruit, et un calcul qui reste flottant (les poids sont reconstruits avant l'inférence). Prochain test indépendant : vérifier l'effet du 4 bits sur le bruit avec de nouvelles graines et une autre graine de bruit.
+
+---
+
+### Chronométrage (**mesuré** sur PC, pas sur carte)
+
+Intel Core i5-1335U, Linux, GCC 15.2.0, `-O2`. Une prédiction = aller + argmax, entrées déjà préparées. 3 campagnes de 10 paires, ordre inversé à chaque paire, K = 4 096 appels par lot, graine 42, échelle par couche. Données : `experiments/benchmark.csv` et `experiments/benchmark_machine.json`. Relancer : `python3 src/benchmark.py`.
+
+| Variante | FP32 : médiane (min–max) | Variante : médiane (min–max) | Rapport médian des paires |
+| :---: | :---: | :---: | :---: |
+| 8 bits | 39,53 µs (39,45–42,94) | 39,59 µs (39,50–43,75) | 1,0009 |
+| 4 bits | 39,51 µs (39,39–39,98) | 39,51 µs (39,42–40,08) | 0,9999 |
+| 2 bits | 39,51 µs (39,43–39,66) | 39,51 µs (39,46–39,69) | 1,0000 |
+
+**Prévision :** la version 4 bits serait plus rapide, car il n'y a rien à déballer.  
+**Observation :** aucune différence de temps visible. Les poids arrondis sont toujours stockés en float32 : il y a autant de données à lire et autant de multiplications. Cette simulation montre l'effet de la quantification sur la reconnaissance, pas un gain de vitesse ou de mémoire réel.  
+**Non mesuré :** Raspberry Pi, microcontrôleur, énergie, fréquence du processeur pendant l'essai.
+
+---
+
+## Déboguer · Le défaut volontaire de `debug_update.py`
+
+- **Paramètres concernés :** positions 10 et 11 sur 12, c'est-à-dire les deux **biais des sorties** (b2).
+- **Cause :** la boucle s'arrête à `len(theta)-2`. Les deux dernières valeurs ont été prises pour des métadonnées, alors que ce sont des paramètres à apprendre.
+- **Test qui échoue avant correction :** le banc du prof compare l'effet de la mise à jour à la dérivée numérique. Pour les positions 10 et 11, la mise à jour applique 0 au lieu de −0,117727 et +0,114989.
+- **Correction :** parcourir tous les paramètres (`src/update_corrige.py`).
+- **Test qui passe après correction :** les 12 positions sont conformes (`tests/test_debug_update.py`).
