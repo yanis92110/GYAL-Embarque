@@ -119,7 +119,7 @@ Pour assurer la **reproductibilité scientifique** (*ceteris paribus* : toutes c
 2. **Gain par chiffre :**  
    *« Le chiffre 1 bénéficie d'un gain spectaculaire de robustesse à 10 % de bruit (l'erreur chute de 54 % à 2 %) car son score appris (0,9826) se situe désormais très loin du seuil de décision (0,5). »*
 3. **Comportement du chiffre 0 :**  
-   *« Le chiffre 0 conserve une excellente résistance au bruit sur les deux méthodes (erreur inférieure à 12 % jusqu'à 30 % de bruit), mais ses scores sont plus équilibrés avec Widrow-Hoff. »*
+   *« Le chiffre 0 conserve une excellente résistance au bruit sur les deux méthodes (erreur d'au plus 12 % jusqu'à 30 % de bruit), mais ses scores sont plus équilibrés avec Widrow-Hoff. »*
 4. **Limites observées :**  
    *« Au-delà de 60 % de bruit, les deux règles s'effondrent de manière similaire, Widrow-Hoff réduisant une erreur quadratique sans pour autant garantir une symétrie parfaite ni une immunité totale aux très fortes corruptions. »*
 
